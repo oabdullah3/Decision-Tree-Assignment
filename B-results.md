@@ -26,6 +26,7 @@ As we can see, from max-depth 10 and onwards, the number of levels and leaves ar
 
 # Testing Models
 
+
 ## SWAPPED MODEL 1: MAX-DEPTH=2
 
 ![alt text](swapped_images/model1.png)
@@ -35,8 +36,12 @@ As we can see, from max-depth 10 and onwards, the number of levels and leaves ar
 
 ### Confusion Matrix:
 
-![alt text](swapped_images/confusion_matrix_model1.png)
-
+```
+[[52  0  1  1]
+ [ 1 35  0 12]
+ [ 3  0 34  0]
+ [ 1  2  0 56]]
+ ```
 ---
 
 ## SWAPPED MODEL 2: MAX-DEPTH=5
@@ -48,8 +53,12 @@ As we can see, from max-depth 10 and onwards, the number of levels and leaves ar
 
 ### Confusion Matrix:
 
-![alt text](swapped_images/confusion_matrix_model2.png)
-
+```
+[[52  0  1  1]
+ [ 4 32  0 12]
+ [ 8  0 29  0]
+ [ 2  2  1 54]]
+ ```
 ---
 
 ## SWAPPED MODEL 3: MAX-DEPTH=15
@@ -61,9 +70,14 @@ As we can see, from max-depth 10 and onwards, the number of levels and leaves ar
 
 ### Confusion Matrix:
 
-![alt text](swapped_images/confusion_matrix_model3.png)
-
+```
+[[50  0  3  1]
+ [ 2 34  0 12]
+ [ 7  0 30  0]
+ [ 1  2  1 55]]
+ ```
 ---
+
 # Comparing Models (Task B: Swapped Dataset)
 
 By exchanging the roles of the training and testing datasets, we observe significant shifts in both model structure and predictive behavior.
@@ -78,8 +92,8 @@ This indicates that the data previously held out as the "test set" in Task A con
 ### 2. Changes in Model Performance
 Despite the massive increase in potential tree depth, the overall performance narrative mirrors Task A perfectly: **simplicity still wins.**
 
-* **Model 1 (Depth 2)** proved to be the strongest classifier again, achieving an outstanding overall classification accuracy of **~89.39%**. Its confusion matrix shows highly robust predictions across all classes, specifically perfectly isolating the majority of class 's' (56 correct) and 'd' (52 correct) with minimal misclassification.
-* **Model 2 (Depth 5)** saw a sharp decline in performance, dropping to **~84.34%** accuracy. Looking at its matrix, the added complexity caused it to "forget" generalized rules, resulting in higher misclassifications (e.g., misclassifying true 'd' samples as 'h' and 'o' more frequently than Model 1).
+* **Model 1 (Depth 2)** proved to be the strongest classifier again, achieving an outstanding overall classification accuracy of **~89.39%**. The highly restricted ruleset yielded the most robust predictions on the unseen data.
+* **Model 2 (Depth 5)** saw a sharp decline in performance, dropping to **~84.34%** accuracy. The added complexity caused the model to "forget" generalized rules, resulting in higher error rates.
 * **Model 3 (Depth 15)** represents the fully overfitted state. While it recovered slightly to **~85.35%**, the addition of 44 extra leaf nodes compared to Model 1 failed to yield any actual predictive benefit on the unseen data. 
 
 ### 3. Discussion: Dataset Similarity and Generalization Ability
@@ -88,4 +102,4 @@ Comparing the results before and after the swap provides deep insight into both 
 1.  **Dataset Similarity:** The datasets are clearly asymmetric. The original training set (Task A) was relatively simple and "clean," allowing the tree to find optimal splits quickly. The original test set (now the Task B training set) is much more convoluted, forcing the algorithm to build a massive 48-node tree to perfectly classify the training data. This suggests that the original split was not perfectly stratified or that one subset contains significantly more outlier noise.
 2.  **Generalization Ability:** The most crucial finding across *both* tasks is the model's generalization ceiling. Whether trained on the "easy" dataset or the "hard" dataset, the tree generalized best when its growth was heavily restricted (`max_depth=2`). 
 
-This proves that the underlying, true signal in this dataset is very simple. The deeper the tree goes (Depth 5 or Depth 15), the more it abandons the "true signal" to memorize the "noise" of its specific training subset. Therefore, a highly constrained decision tree provides the most robust and accurate generalization for this specific classification problem.
+This proves that the underlying, true signal in this dataset is very simple. The deeper the tree goes, the more it abandons the "true signal" to memorize the "noise" of its specific training subset. Therefore, a highly constrained decision tree provides the most robust and accurate generalization for this specific classification problem.

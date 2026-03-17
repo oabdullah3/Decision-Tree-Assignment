@@ -4,7 +4,7 @@ from sklearn import tree
 from sklearn.metrics import accuracy_score
 import numpy as np
 import matplotlib.pyplot as plt
-from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
+from sklearn.metrics import confusion_matrix
 
 data = pd.read_csv('training.csv',header='infer')
 test_data = pd.read_csv('testing.csv',header='infer')
@@ -26,11 +26,12 @@ for i in [2,5,15]:
     print(f"### **Overall Classification Accuracy**: {accuracy_score(Y_test, Y_pred):.4f}")
     print(f"### **Complexity**: {str(clf.get_n_leaves())} nodes {str(clf.get_depth())} levels\n")
     cm = confusion_matrix(Y_test, Y_pred)
-    disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=clf.classes_)
-    disp.plot()
-    plt.savefig(f"swapped_images/confusion_model{j}.png", bbox_inches='tight')
+    # disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=clf.classes_)
+    # disp.plot()
+    # plt.savefig(f"swapped_images/confusion_model{j}.png", bbox_inches='tight')
     print(f"### Confusion Matrix:\n")
-    print(f"![alt text](swapped_images/confusion_matrix_model{j}.png)\n")
-    plt.close()
+    print(cm)
+    # print(f"![alt text](swapped_images/confusion_matrix_model{j}.png)\n")
+    # plt.close()
     j+=1
     print("---\n")

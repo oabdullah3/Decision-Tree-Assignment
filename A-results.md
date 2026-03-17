@@ -26,6 +26,7 @@ As we can see, from max-depth 4 and onwards, the number of levels and leaves are
 
 # Testing Models
 
+
 ## MODEL 1: MAX-DEPTH=2
 
 ![alt text](images/model1.png)
@@ -33,10 +34,14 @@ As we can see, from max-depth 4 and onwards, the number of levels and leaves are
 ### **Overall Classification Accuracy**: 0.8000
 ### **Complexity**: 4 nodes 2 levels
 
-### **Confusion Matrix**:
+### Confusion Matrix:
 
-![alt text](images/confusion_matrix_model1.png)
-
+```
+[[ 74   0  11  20]
+ [  0  26   0  12]
+ [ 10   0  34   2]
+ [  5   5   0 126]]
+```
 ---
 
 ## MODEL 2: MAX-DEPTH=3
@@ -46,10 +51,13 @@ As we can see, from max-depth 4 and onwards, the number of levels and leaves are
 ### **Overall Classification Accuracy**: 0.7815
 ### **Complexity**: 7 nodes 3 levels
 
-### **Confusion Matrix**:
-
-![alt text](images/confusion_matrix_model2.png)
-
+### Confusion Matrix:
+```
+[[ 74   0  11  20]
+ [  0  29   0   9]
+ [ 12   1  32   1]
+ [  5  12   0 119]]
+ ```
 ---
 
 ## MODEL 3: MAX-DEPTH=4
@@ -59,12 +67,15 @@ As we can see, from max-depth 4 and onwards, the number of levels and leaves are
 ### **Overall Classification Accuracy**: 0.7938
 ### **Complexity**: 8 nodes 4 levels
 
-### **Confusion Matrix**:
+### Confusion Matrix:
 
-![alt text](images/confusion_matrix_model3.png)
-
+```
+[[ 76   0  15  14]
+ [  1  29   0   8]
+ [ 10   1  35   0]
+ [  6  12   0 118]]
+ ```
 ---
-
 # Comparing Models
 
 Based on the generation of the three distinct decision tree models, we can draw the following comparisons regarding their structural complexity, predictive performance, and the underlying trade-offs.
@@ -77,11 +88,11 @@ Model complexity strictly increases with the `max_depth` parameter up until dept
 
 ### 2. Classification Performance
 Counter-intuitively, the predictive performance on the test set does not improve as the model learns more complex rules.
-* **Model 1** achieved the highest overall classification accuracy at **~80.00%**. Looking at its confusion matrix, it performs particularly well at identifying class 's' (126 correct predictions), though its limited leaves force it to occasionally misclassify other classes as 's' (such as misclassifying 'd' as 's' 20 times, and 'h' as 's' 12 times).
-* **Model 2** saw a drop in overall classification accuracy to **~78.15%**. The addition of 3 more leaf nodes caused the model to start misclassifying samples it previously got right. Specifically, it became overly sensitive to class 'h', misclassifying true 's' samples as 'h' 12 times (up from only 5 times in Model 1). This caused its correct 's' predictions to drop from 126 down to 119.
-* **Model 3** recovered slightly to an accuracy of **~79.38%** but still failed to outperform the simplest model. While its extra complexity allowed it to slightly improve its predictions for classes 'd' and 'o', it retained the same flawed logic for class 's' as Model 2, failing to reach the baseline performance of Model 1.
+* **Model 1** achieved the highest overall classification accuracy at **~80.00%**. Despite being the most structurally constrained, it generalized the best to the unseen test data.
+* **Model 2** saw a drop in overall classification accuracy to **~78.15%**. The addition of 3 more leaf nodes caused the model to begin misclassifying instances it had previously predicted correctly in the simpler model.
+* **Model 3** recovered slightly to an accuracy of **~79.38%** but still failed to outperform the simplest model. Its additional depth provided no overall advantage over Model 1.
 
 ### 3. Observed Trade-offs Between Simplicity and Accuracy
 Typically, we expect a trade-off where a simpler model (high bias) has lower accuracy, and a more complex model (higher variance) achieves higher accuracy by capturing finer details. However, in this dataset, the simplest model (Model 1) yielded the best generalization to unseen test data. 
 
-The added complexity in Models 2 and 3 did not translate to better predictive power. As seen in the confusion matrices, the deeper trees began to model the *noise* or specific quirks of the training data rather than the underlying general patterns (e.g., creating a highly specific rule that accidentally classified 12 's' samples as 'h'). Therefore, the ultimate trade-off heavily favors **Model 1**: it is computationally cheaper, infinitely easier for a human to interpret (only 4 leaf nodes), and empirically more accurate on the test set.
+The added complexity in Models 2 and 3 did not translate to better predictive power. The deeper trees began to model the *noise* or specific quirks of the training data rather than the underlying general patterns. Therefore, the ultimate trade-off heavily favors **Model 1**: it is computationally cheaper, infinitely easier for a human to interpret (only 4 leaf nodes), and empirically more accurate on the test set.
