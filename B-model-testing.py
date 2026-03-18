@@ -14,7 +14,7 @@ Y_test = data['class']
 X_test = data.drop('class', axis=1)
 
 j = 1
-for i in [2,5,15]:
+for i in [2,3,4]:
     print(f"## SWAPPED MODEL {j}: MAX-DEPTH={i}\n")
     clf = tree.DecisionTreeClassifier(max_depth=i, random_state=67)
     clf.fit(X_train, Y_train)
